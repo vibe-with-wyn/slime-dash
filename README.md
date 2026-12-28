@@ -85,7 +85,7 @@ I built this quickly, so small bugs and rough edges are part of the deal. If som
 
 ## Contributing
 
-Fork the repo, cut a branch (`git checkout -b feature/your-change`), commit, push, and open a Pull Request. Match the existing style, add tests if you add features, and actually test it before opening the PR.
+Found a bug or want to fix something yourself? Read [CONTRIBUTING.md](CONTRIBUTING.md) first so your PR doesn't get stuck in limbo.
 
 ## Credits & License
 
