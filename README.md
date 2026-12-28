@@ -1,291 +1,99 @@
-# Slime Dash 🎮
+# Slime Dash
 
-There is currently an issue with itch.io web play, which is being addressed. To play or test the game install it on your android device for now.
 
 [![Download APK](https://img.shields.io/badge/Download-Android%20APK-green?style=for-the-badge&logo=android)](https://github.com/vibe-with-wyn/slime-dash/releases/latest)
 [![Play on itch.io](https://img.shields.io/badge/Play-itch.io-red?style=for-the-badge&logo=itch.io)](https://vibe-with-wyn.itch.io/slime-dash)
 [![Unity](https://img.shields.io/badge/Unity-2021+-blue?style=for-the-badge&logo=unity)](https://unity.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-> **A colorful 2D mobile platformer featuring precise jumping, coin collection, and challenging level progression**
+A 2D mobile platformer where you play as a slime jumping over spikes, hoarding coins, and trying not to waste your 3 hearts. Built fast, expects you to hold your phone sideways, and probably has a few quirks left in it.
 
----
+## Play now
 
-## 🎮 About
+### Android APK (recommended while WebGL is misbehaving)
 
-**Slime Dash** is a fast-paced 2D platformer where you guide a brave slime through dangerous levels filled with spikes, platforms, and collectible coins. Master the controls, avoid hazards, and reach the portal to unlock new challenges!
+[Download the latest release (v1.0.0)](https://github.com/vibe-with-wyn/slime-dash/releases/latest)
 
-### Game Features
-- 🎯 **Progressive Level System** with unlockable stages
-- 💰 **Coin Collection** with persistent score tracking
-- ❤️ **Lives System** with checkpoint-based respawning
-- 🎨 **Smooth Animations** - Idle, jump, die, swallow states
-- 🎵 **Dynamic Sound Effects** for all actions
-- 📱 **Mobile-Optimized** for landscape play (1920×1080)
-- 🏁 **Portal Completion** with satisfying animations
-- 💾 **Auto-Save Progress** - your progress is always saved
+**Needs:** Android 7.0 (API 24) or newer, 150 MB free storage, a touchscreen, and landscape orientation.
 
----
+1. Download `SlimeDash.apk` from [Releases](https://github.com/vibe-with-wyn/slime-dash/releases).
+2. Turn on **Settings > Security > Install Unknown Apps** for your browser (yes, Android will act dramatic about it).
+3. Tap the downloaded APK, hit **Install**, then **Open**.
 
-## 📱 Play Now
+### WebGL (browser)
 
-### WebGL (Browser)
-**🎮 [Play on itch.io](https://vibe-with-wyn.itch.io/slime-dash)**
+[Play on itch.io](https://vibe-with-wyn.itch.io/slime-dash) (currently under repair; requires Chrome 90+, Firefox 88+, Edge 90+, or Safari 14+ with hardware acceleration and WebGL 2.0 / 1.0 fallback, 512 MB memory).
 
-- ✅ No installation required
-- ✅ Works on desktop and mobile browsers
-- ✅ Instant play - loads in seconds
-- ⚡ Hardware acceleration recommended
+## How it works
 
+You move left, you move right, you jump. Rotate your phone to landscape (1920x1080) unless you enjoy missing buttons.
 
-### Download Android APK
-**📥 [Download Latest Release (v1.0.0)](https://github.com/vibe-with-wyn/slime-dash/releases/latest)**
+- Level 1 teaches the basics; every stage after that unlocks when you reach the portal.
+- Spikes and death zones cost a heart. You get 3 hearts, checkpoints for respawning, and a retry button when you run out.
+- Coins and unlocked levels auto-save via `PlayerPrefs`, so closing the app will not wipe your progress.
+- Includes idle, jump, die, and swallow animations, plus action/UI sound effects that unlock on first tap for mobile browsers.
 
-### Requirements
-- Android 7.0 (Nougat) or higher
-- 150MB free storage
-- Touch-screen device
-- Landscape orientation recommended
+## Technical details
 
-### Installation
-1. Download `SlimeDash.apk` from [Releases](https://github.com/vibe-with-wyn/slime-dash/releases)
-2. Enable **Settings > Security > Install Unknown Apps** (allow for your browser)
-3. Tap the downloaded APK file
-4. Tap **Install**, then **Open**
+| Spec | Value |
+| :--- | :--- |
+| Engine | Unity 2021+ (2021.3 LTS or newer) |
+| Language | C# 9.0 (.NET Framework 4.7.1) |
+| Platforms | Android, WebGL |
+| APK size | ~51 MB |
+| WebGL size | ~50 MB (Brotli compressed) |
+| Min Android | 7.0 (API 24) |
+| Resolution | 1920x1080 (Landscape) |
+| Tests | NUnit (12+ unit tests) |
 
----
+### Under the hood
 
-## 🕹️ Controls
+- **Player controller:** Tag-based ground checks with overlap fallback, touch and keyboard input, `IsGrounded`/`IsJumping`/`IsMoving` animator states, and input locking during cutscenes or death.
+- **GameManager (singleton):** Handles level unlocks, persistent coins, and scene-wide progress through `PlayerPrefs`.
+- **Lives & RespawnManager:** 3 sprite hearts, checkpoint respawns, death animation sequence, and Game Over retry panel.
+- **Audio:** `SoundEffectController` reads animator states for jump, movement loop, coin, and death SFX; `ButtonSelectSfx` handles UI clicks.
 
-### Mobile (Touch)
-- **Move:** Tap left/right on-screen buttons
-- **Jump:** Tap jump button
-- **Navigate Menus:** Tap UI elements
+## Building from source
 
-**Tip:** Touch controls are optimized for landscape orientation!
+Install Unity 2021.3 LTS or newer with the WebGL and/or Android Build Support modules.
 
----
+### WebGL build
 
-## 🎯 How to Play
-
-1. **Navigate the Levels** - Use precise jumps to cross platforms
-2. **Collect Coins** - Gather all coins for maximum score
-3. **Avoid Hazards** - Spikes and death zones will cost you a life
-4. **Reach the Portal** - Complete each level to unlock the next
-5. **Manage Lives** - You have 3 hearts - use them wisely!
-
-### Game Progression
-- **Level 1:** Tutorial - Learn the basics
-- **Level 2+:** Unlocked by completing previous levels
-- **Checkpoints:** Auto-respawn at checkpoints after death
-- **Game Over:** Retry or return to level selection
-
----
-
-## 🎨 Game Systems
-
-### Player Mechanics
-- **Responsive Controls** - Tight platformer feel with precise jumping
-- **Ground Detection** - Tag-based collision with overlap fallback
-- **Animator States** - IsGrounded, IsJumping, IsMoving
-- **Input Locking** - Disables during cutscenes and death
-
-### Lives & Respawn
-- **3 Hearts** - Displayed as sprite hearts in the UI
-- **Checkpoint System** - Respawn at last checkpoint
-- **Death Animation** - Smooth death sequence before respawn
-- **Game Over Panel** - Retry button to restart level
-
-### Sound System
-- **Action SFX** - Jump, die, coin collect, movement
-- **Button Feedback** - Selection sounds on hover/click
-- **Looping Movement** - Continuous audio while moving
-- **Mobile Audio Unlock** - Automatically unlocked on first tap
-
-### Level Progression
-- **Portal Completion** - Enter portal to finish level
-- **Unlock Next Level** - Progression tracked via GameManager
-- **Level Selection UI** - Visual lock/unlock states
-- **Persistent Progress** - Saved via PlayerPrefs
-
----
-
-## 📊 Technical Details
-
-| Specification | Details |
-|---------------|---------|
-| **Engine** | Unity 2021+ |
-| **Language** | C# 9.0 (.NET Framework 4.7.1) |
-| **Platforms** | WebGL, Android |
-| **APK Size** | ~51 MB |
-| **Min Android** | 7.0 (API 24) |
-| **Resolution** | 1920×1080 (Landscape) |
-| **WebGL Size** | ~50 MB (Brotli compressed) |
-| **Testing** | NUnit - 12+ unit tests |
-
-### Browser Requirements
-- Modern browser (Chrome 90+, Firefox 88+, Edge 90+, Safari 14+)
-- WebGL 2.0 support (WebGL 1.0 fallback available)
-- Hardware acceleration enabled
-- 512 MB WebGL memory (configurable)
-
----
-
-## 🛠️ Development
-
-### Key Systems
-
-#### Player Controller
-- Tag-based ground checking with overlap detection
-- Touch and keyboard input support
-- Animator state management
-- Input enable/disable for cutscenes
-
-#### Game Manager (Singleton)
-- Level unlock/completion tracking via PlayerPrefs
-- Persistent coin collection system
-- Scene-wide progress management
-
-#### Lives & Respawn
-- Heart-based lives display with sprite toggling
-- Checkpoint system with configurable respawn points
-- Game Over panel with retry functionality
-- Integration with RespawnManager
-
-#### Sound System
-- `SoundEffectController` - Detects animator states and plays SFX
-- `ButtonSelectSfx` - Plays selection sounds on UI interactions
-- Audio unlocking for mobile browsers
-
----
-
-## 🏗️ Building from Source
-
-### Prerequisites
-- Unity 2021.3 LTS or newer
-- WebGL Build Support module installed
-
-### WebGL Build
-1. Clone this repository:
-
-2. Open project in Unity
-
-3. Configure **Edit > Project Settings > Player > WebGL**:
+1. Clone this repository and open it in Unity.
+2. In **Edit > Project Settings > Player > WebGL**, set:
    - Company Name: `VibeWithWyn`
    - Product Name: `Slime Dash`
    - WebGL Memory Size: `512` MB
    - Compression Format: `Brotli`
-   - Enable Decompression Fallback: ✅
+   - Enable Decompression Fallback: checked
+3. Go to **File > Build Profiles**, pick **Web**, and click **Build**.
+4. Zip the output folder with `index.html` at the root and upload to itch.io, Netlify, or GitHub Pages.
 
-4. **File > Build Profiles** → Select **Web** → **Build**
+### Android build
 
-5. Zip the build folder (ensure `index.html` is at root)
+1. Switch platform to **Android** in Unity.
+2. Set Bundle Identifier to `com.vibewithwyn.slimedash`, Minimum API Level to `24`, and Orientation to `Landscape`.
+3. Click **Build** and save as `.apk`.
 
-6. Upload to itch.io or host on Netlify/GitHub Pages
+## Roadmap
 
-### Android Build
-1. Install **Android Build Support** module
-2. Switch Platform to **Android**
-3. Configure:
-   - Bundle Identifier: `com.vibewithwyn.slimedash`
-   - Minimum API Level: `24`
-   - Orientation: `Landscape`
-4. **Build** → Save as `.apk`
+Things planned whenever time allows: 10+ more levels, unlockable slime skins, global leaderboards, background music, localization, better mobile browser performance, cleaner animations, a tighter tutorial, and more SFX.
 
----
+## Rapid development disclaimer
 
-## 🤝 Contributing
+I built this quickly, so small bugs and rough edges are part of the deal. If something breaks, open a ticket on [GitHub Issues](https://github.com/vibe-with-wyn/slime-dash/issues), drop ideas in [GitHub Discussions](https://github.com/vibe-with-wyn/slime-dash/discussions), or leave a comment on [itch.io](https://vibe-with-wyn.itch.io/slime-dash).
 
-Contributions are welcome! Please follow these steps:
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Fork the repo, cut a branch (`git checkout -b feature/your-change`), commit, push, and open a Pull Request. Match the existing style, add tests if you add features, and actually test it before opening the PR.
 
-### Development Guidelines
-- Follow existing code style and conventions
-- Add unit tests for new features
-- Update documentation as needed
-- Test on multiple browsers/devices before submitting
+## Credits & License
 
----
+Built by Wendel ([vibe-with-wyn](https://github.com/vibe-with-wyn)) using Unity, C#, NUnit, and GitHub Copilot. Credit to all the creators of the free third-party game assets used in this project.
 
-## 📜 License
+Released under the [MIT License](LICENSE). Third-party assets remain under their own licenses:
+- TextMesh Pro (Unity Companion License, Unity Technologies)
+- EmojiOne (see attribution file)
+- Liberation Sans Font (SIL Open Font License 1.1)
 
-Licensed under the **MIT License** - see [LICENSE](LICENSE) file for details.
-
-### Third-Party Assets
-- **TextMesh Pro** - © Unity Technologies (Unity Companion License)
-- **EmojiOne** - © EmojiOne (see attribution file)
-- **Liberation Sans Font** - SIL Open Font License 1.1
-
----
-
-## 🎨 Credits
-
-### Development
-- **Developer:** Wendel ([vibe-with-wyn](https://github.com/vibe-with-wyn))
-- **Engine:** Unity Technologies
-- **Programming:** C#
-
-### Game Assets
-Third-party assets used under their respective licenses. Credits to the owner of all the free game assets that I did use on this game
-
-
-### Tools & Assistance
-- Unity Engine © Unity Technologies
-- AI Development Assistance: GitHub Copilot
-- Testing Framework: NUnit
-
----
-
-## 🐛 Issues & Support
-
-- **Report Bugs:** [GitHub Issues](https://github.com/vibe-with-wyn/slime-dash/issues)
-- **Feature Requests:** [GitHub Discussions](https://github.com/vibe-with-wyn/slime-dash/discussions)
-- **Feedback:** Leave a comment on [itch.io](https://vibe-with-wyn.itch.io/slime-dash)
-
----
-
-## 🌟 Show Your Support
-
-If you enjoy Slime Dash:
-- ⭐ Star this repository
-- 🍴 Fork and contribute improvements
-- 📢 Share with friends and on social media
-- 💬 Rate the game on [itch.io](https://vibe-with-wyn.itch.io/slime-dash)
-- 🎮 Follow development updates
-
----
-
-## 📈 Roadmap
-
-### Planned Features
-- 🎮 **More Levels** - 10+ additional stages
-- 🎨 **New Slime Skins** - Unlockable character variants
-- 🏆 **Leaderboards** - Global high scores
-- 🎵 **Music System** - Background music tracks
-- 🌐 **Localization** - Multi-language support
-
-### Known Improvements
-- Performance optimization for mobile browsers
-- Additional animation polish
-- Enhanced tutorial/onboarding
-- More sound effects and visual feedback
-
-## ⚠️ Rapid Development Disclaimer
-This game was created rapidly, so it may contain small bugs or inconsistencies. If you encounter issues, please report them via [GitHub Issues](https://github.com/vibe-with-wyn/slime-dash/issues).
-
----
-
-<div align="center">
-
-**Keep jumping, avoid spikes, and dash to victory!** 🎮✨
-
-[Play Now](https://vibe-with-wyn.itch.io/slime-dash) • [Report Bug](https://github.com/vibe-with-wyn/slime-dash/issues) • [Star Repo](https://github.com/vibe-with-wyn/slime-dash)
-
-Made with ❤️ by [Wendel](https://github.com/vibe-with-wyn)
-
-</div>
+If you survived the spikes, feel free to star the repo or rate it on [itch.io](https://vibe-with-wyn.itch.io/slime-dash).
